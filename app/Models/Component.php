@@ -11,7 +11,17 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-#[Fillable(['type', 'code', 'description', 'color', 'unique_code', 'height_deduction', 'overlap_width'])]
+#[Fillable([
+    'type',
+    'code',
+    'description',
+    'color',
+    'unique_code',
+    'height_deduction',
+    'overlap_width',
+    'infill_height_deduction',
+    'infill_width_deduction',
+])]
 #[UseFactory(ComponentFactory::class)]
 class Component extends Model
 {
@@ -44,6 +54,8 @@ class Component extends Model
             'color' => DoorColor::class,
             'height_deduction' => 'integer',
             'overlap_width' => 'integer',
+            'infill_height_deduction' => 'integer',
+            'infill_width_deduction' => 'integer',
         ];
     }
 }
