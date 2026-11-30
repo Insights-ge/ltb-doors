@@ -23,6 +23,8 @@ return [
         'overlap_width' => 'გადაფარვის სიგანე (მმ)',
         'type' => 'ტიპი',
         'height_deduction' => 'სიმაღლის დაკლება (მმ)',
+        'infill_height_deduction' => 'შემავსებლის სიმაღლის დაკლება (მმ)',
+        'infill_width_deduction' => 'შემავსებლის სიგანის დაკლება (მმ)',
         'code' => 'კოდი',
         'description' => 'აღწერა',
         'color' => 'ფერი',

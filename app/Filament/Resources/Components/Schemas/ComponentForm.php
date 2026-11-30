@@ -64,20 +64,22 @@ class ComponentForm
                     ->columnSpanFull()
                     ->visible(fn (Get $get, ?Component $record): bool => ($record->type ?? $get->enum('type', ComponentType::class)) === ComponentType::SideProfile)
                     ->schema([
-                        TextInput::make('height_deduction')
-                            ->label(__('components.form.height_deduction'))
-                            ->integer()
-                            ->minValue(0)
-                            ->maxValue(65_535)
-                            ->disabledOn(Operation::Edit),
-                        TextInput::make('overlap_width')
-                            ->label(__('components.form.overlap_width'))
-                            ->integer()
-                            ->minValue(0)
-                            ->maxValue(65_535)
-                            ->disabledOn(Operation::Edit),
+                        self::sideProfileDimension('height_deduction'),
+                        self::sideProfileDimension('overlap_width'),
+                        self::sideProfileDimension('infill_height_deduction'),
+                        self::sideProfileDimension('infill_width_deduction'),
                     ]),
             ]);
+    }
+
+    private static function sideProfileDimension(string $field): TextInput
+    {
+        return TextInput::make($field)
+            ->label(__("components.form.{$field}"))
+            ->integer()
+            ->minValue(0)
+            ->maxValue(65_535)
+            ->disabledOn(Operation::Edit);
     }
 
     /**
