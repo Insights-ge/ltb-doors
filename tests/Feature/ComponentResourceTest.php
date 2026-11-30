@@ -32,6 +32,8 @@ test('a component can be created', function () {
     Livewire::test(CreateComponent::class)
         ->assertFormFieldHidden('height_deduction')
         ->assertFormFieldHidden('overlap_width')
+        ->assertFormFieldHidden('infill_height_deduction')
+        ->assertFormFieldHidden('infill_width_deduction')
         ->fillForm([
             'type' => ComponentType::SideProfile->value,
             'code' => 'გალუ1234',
@@ -40,13 +42,23 @@ test('a component can be created', function () {
             'unique_code' => '000099999',
             'height_deduction' => 38,
             'overlap_width' => 20,
+            'infill_height_deduction' => 63,
+            'infill_width_deduction' => 25,
         ])
         ->assertFormFieldVisible('height_deduction')
         ->assertFormFieldVisible('overlap_width')
+        ->assertFormFieldVisible('infill_height_deduction')
+        ->assertFormFieldVisible('infill_width_deduction')
         ->call('create')
         ->assertHasNoFormErrors();
 
-    $this->assertDatabaseHas('components', ['unique_code' => '000099999', 'height_deduction' => 38, 'overlap_width' => 20]);
+    $this->assertDatabaseHas('components', [
+        'unique_code' => '000099999',
+        'height_deduction' => 38,
+        'overlap_width' => 20,
+        'infill_height_deduction' => 63,
+        'infill_width_deduction' => 25,
+    ]);
 });
 
 test('a component can reuse a unique code that exists under another type', function () {
@@ -60,9 +72,13 @@ test('a component can reuse a unique code that exists under another type', funct
             'unique_code' => $topRail->unique_code,
             'height_deduction' => 38,
             'overlap_width' => 20,
+            'infill_height_deduction' => 63,
+            'infill_width_deduction' => 25,
         ])
         ->assertFormFieldHidden('height_deduction')
         ->assertFormFieldHidden('overlap_width')
+        ->assertFormFieldHidden('infill_height_deduction')
+        ->assertFormFieldHidden('infill_width_deduction')
         ->call('create')
         ->assertHasNoFormErrors();
 
@@ -71,6 +87,8 @@ test('a component can reuse a unique code that exists under another type', funct
         'type' => ComponentType::Partition->value,
         'height_deduction' => null,
         'overlap_width' => null,
+        'infill_height_deduction' => null,
+        'infill_width_deduction' => null,
     ]);
 });
 
@@ -100,25 +118,41 @@ test('a component can be edited', function () {
 });
 
 test('side profile dimensions are visible and cannot be changed on edit', function () {
-    $component = Component::factory()->ofType(ComponentType::SideProfile)->create(['height_deduction' => 38, 'overlap_width' => 20]);
+    $dimensions = [
+        'height_deduction' => 38,
+        'overlap_width' => 20,
+        'infill_height_deduction' => 63,
+        'infill_width_deduction' => 25,
+    ];
+    $component = Component::factory()->ofType(ComponentType::SideProfile)->create($dimensions);
     $rail = Component::factory()->ofType(ComponentType::TopRail)->create();
 
     Livewire::test(EditComponent::class, ['record' => $component->getKey()])
         ->assertFormFieldVisible('height_deduction')
         ->assertFormFieldDisabled('height_deduction')
         ->assertFormFieldVisible('overlap_width')
+        ->assertFormFieldVisible('infill_height_deduction')
+        ->assertFormFieldVisible('infill_width_deduction')
         ->assertFormFieldDisabled('overlap_width')
-        ->assertFormSet(['height_deduction' => 38, 'overlap_width' => 20])
-        ->fillForm(['height_deduction' => 30, 'overlap_width' => 55])
+        ->assertFormFieldDisabled('infill_height_deduction')
+        ->assertFormFieldDisabled('infill_width_deduction')
+        ->assertFormSet($dimensions)
+        ->fillForm([
+            'height_deduction' => 30,
+            'overlap_width' => 55,
+            'infill_height_deduction' => 59,
+            'infill_width_deduction' => 82,
+        ])
         ->call('save')
         ->assertHasNoFormErrors();
 
-    expect($component->refresh()->height_deduction)->toBe(38)
-        ->and($component->overlap_width)->toBe(20);
+    expect($component->refresh()->only(array_keys($dimensions)))->toBe($dimensions);
 
     Livewire::test(EditComponent::class, ['record' => $rail->getKey()])
         ->assertFormFieldHidden('height_deduction')
-        ->assertFormFieldHidden('overlap_width');
+        ->assertFormFieldHidden('overlap_width')
+        ->assertFormFieldHidden('infill_height_deduction')
+        ->assertFormFieldHidden('infill_width_deduction');
 });
 
 test('an edited component cannot take a unique code that exists under the same type', function () {

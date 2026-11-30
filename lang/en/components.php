@@ -23,6 +23,8 @@ return [
         'overlap_width' => 'Overlap width (mm)',
         'type' => 'Type',
         'height_deduction' => 'Height deduction (mm)',
+        'infill_height_deduction' => 'Infill height deduction (mm)',
+        'infill_width_deduction' => 'Infill width deduction (mm)',
         'code' => 'Code',
         'description' => 'Description',
         'color' => 'Color',

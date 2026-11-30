@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call(DoorCatalogSeeder::class);
         $this->call(HeightDeductionSeeder::class);
         $this->call(OverlapWidthSeeder::class);
+        $this->call(InfillDeductionSeeder::class);
         $this->call(DoorLayoutSeeder::class);
         $this->call(InfillSeeder::class);
         $this->call(InfillIncompatibilitySeeder::class);
