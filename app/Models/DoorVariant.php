@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'door_model_id',
     'product_code',
     'product_full_name',
+    'base_price',
     'color',
     'frame_design_code',
     'unique_code',
@@ -83,6 +84,7 @@ class DoorVariant extends Model
     {
         return [
             'color' => DoorColor::class,
+            'base_price' => 'decimal:14',
             'height_range_min' => 'integer',
             'height_range_max' => 'integer',
         ];
