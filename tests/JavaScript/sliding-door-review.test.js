@@ -40,7 +40,31 @@ test('review and export use the selected side profile dimensions', () => {
     const review = summarizeConfiguration(config, catalog, metadata);
     assert.equal(review.doorHeight, 2370);
     assert.equal(review.doorWidth, 1527);
+    assert.equal(review.infillCutSize, null);
     assert.deepEqual(JSON.parse(exportConfiguration(config, catalog, metadata)).summary, review);
+});
+
+test('an undivided door uses rounded leaf dimensions for its infill cut size', () => {
+    const {config, catalog, metadata} = fixture();
+    const [model] = catalog.models;
+    model.name = 'სიმდი';
+    model.partitionCount = 0;
+    model.minHeight = 200;
+    Object.assign(model.variants[0], {
+        heightRangeMin: 200, heightDeduction: 38, overlapWidth: 55,
+        infillHeightDeduction: 94, infillWidthDeduction: 94, hasPartition: false,
+    });
+    Object.assign(config, { openingHeight: 238, openingWidth: 986, infillWeights: [1], infillIdsByDoor: [[7], [7]] });
+
+    const review = summarizeConfiguration(config, catalog, metadata);
+    assert.equal(review.doorWidth, 520);
+    assert.deepEqual(review.infillCutSize, { width: 426, height: 106 });
+    assert.deepEqual(JSON.parse(exportConfiguration(config, catalog, metadata)).summary.infillCutSize, review.infillCutSize);
+
+    model.variants[0].infillHeightDeduction = null;
+    assert.equal(summarizeConfiguration(config, catalog, metadata).infillCutSize, null);
+    model.variants[0].infillHeightDeduction = 200;
+    assert.equal(summarizeConfiguration(config, catalog, metadata).infillCutSize, null);
 });
 
 test('draft round trips retain shared finishes but changed compatibility blocks export', () => {

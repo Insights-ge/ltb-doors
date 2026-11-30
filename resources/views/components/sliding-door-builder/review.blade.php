@@ -3,6 +3,12 @@
         @foreach (['doorWidth' => 'review.door_width', 'doorHeight' => 'review.door_height', 'doorCount' => 'size.door_count', 'modelName' => 'system.model', 'frameDesignCode' => 'system.design', 'variantName' => 'system.variant', 'colorLabel' => 'review.colour'] as $field => $label)
             <div><dt class="font-medium text-gray-950 dark:text-white">{{ __('sliding_door_builder.' . $label) }}</dt><dd class="text-gray-600 dark:text-gray-300" x-text="@if (in_array($field, ['doorWidth', 'doorHeight'], true)) reviewDesign?.{{ $field }}?.toLocaleString(document.documentElement.lang) @else reviewDesign?.{{ $field }} @endif"></dd></div>
         @endforeach
+        @foreach (['width', 'height'] as $dimension)
+            <div x-show="reviewDesign?.partitionCount === 0">
+                <dt class="font-medium text-gray-950 dark:text-white">{{ __('sliding_door_builder.review.infill_cut_' . $dimension) }}</dt>
+                <dd class="text-gray-600 dark:text-gray-300" x-text="reviewDesign?.infillCutSize?.{{ $dimension }}.toLocaleString(document.documentElement.lang) ?? @js(__('sliding_door_builder.review.infill_cut_unavailable'))"></dd>
+            </div>
+        @endforeach
         <div><dt class="font-medium text-gray-950 dark:text-white">{{ __('sliding_door_builder.system.soft_close') }}</dt><dd x-text="reviewDesign?.softClose ? @js(__('sliding_door_builder.review.yes')) : @js(__('sliding_door_builder.review.no'))"></dd></div>
     </dl>
     <div class="flex flex-wrap gap-3">

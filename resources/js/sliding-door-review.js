@@ -5,10 +5,13 @@ export function summarizeConfiguration(config, catalog, metadata) {
     if (!config) return null;
     const model = catalog.models?.find((item) => item.id === config.modelId);
     const variant = model?.variants.find((item) => item.id === config.variantId);
+    const width = doorWidth(config.openingWidth, config.doorCount, variant);
+    const height = doorHeight(config.openingHeight, variant);
     return {
         doorCount: config.doorCount, openingWidth: config.openingWidth, openingHeight: config.openingHeight,
-        doorWidth: doorWidth(config.openingWidth, config.doorCount, variant),
-        doorHeight: doorHeight(config.openingHeight, variant),
+        doorWidth: width,
+        doorHeight: height,
+        infillCutSize: model?.partitionCount === 0 ? infillCutSize(width, height, variant) : null,
         modelName: model?.name ?? '', variantName: variant?.name ?? '',
         frameDesignCode: variant?.frameDesignCode ?? '',
         colorLabel: metadata.frameColors?.find((color) => color.color === variant?.color)?.label ?? '',
@@ -25,4 +28,14 @@ export function summarizeConfiguration(config, catalog, metadata) {
             })),
         })),
     };
+}
+
+function infillCutSize(doorWidth, doorHeight, variant) {
+    if (doorWidth === null || doorHeight === null || variant?.infillWidthDeduction == null || variant.infillHeightDeduction == null) {
+        return null;
+    }
+
+    const width = doorWidth - variant.infillWidthDeduction;
+    const height = doorHeight - variant.infillHeightDeduction;
+    return width > 0 && height > 0 ? { width, height } : null;
 }

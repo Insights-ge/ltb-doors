@@ -72,6 +72,9 @@ return [
     'review' => [
         'door_width' => 'Door width (mm)',
         'door_height' => 'Door height (mm)',
+        'infill_cut_width' => 'Infill cut width (mm)',
+        'infill_cut_height' => 'Infill cut height (mm)',
+        'infill_cut_unavailable' => 'Unavailable',
         'not_included' => 'Not included',
         'shared_infills' => 'Infills',
         'divisions' => 'Infill divisions',
