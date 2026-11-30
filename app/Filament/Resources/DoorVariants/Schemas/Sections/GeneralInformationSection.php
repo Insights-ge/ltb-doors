@@ -42,6 +42,10 @@ class GeneralInformationSection
                             ->maxLength(255)
                             ->unique(ignoreRecord: true)
                             ->required(),
+                        TextInput::make('base_price')
+                            ->label(__('door_variants.form.base_price'))
+                            ->inputMode('decimal')
+                            ->regex('/\A[0-9]{1,6}(?:\.[0-9]{1,14})?\z/'),
                     ]),
                 Textarea::make('product_full_name')
                     ->label(__('door_variants.form.product_full_name'))

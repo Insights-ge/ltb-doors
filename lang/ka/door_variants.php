@@ -22,6 +22,7 @@ return [
         'empty_description' => 'ვარიანტები იტვირთება პროდუქტის იმპორტიდან.',
     ],
     'form' => [
+        'base_price' => 'საბაზო ფასი (ლარი)',
         'general_section' => 'ზოგადი',
         'sizing_section' => 'ზომები',
         'components_section' => 'კომპონენტები',

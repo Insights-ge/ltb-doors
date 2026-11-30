@@ -28,17 +28,20 @@ test('infills can be created with exceptions for any component type', function (
     Livewire::test(CreateInfill::class)->fillForm([
         'code' => 'მინ9999', 'description' => 'ტესტი', 'unique_code' => '000099999',
         'incompatibleComponents' => $components->pluck('id')->all(),
+        'price_per_square_meter' => '52.50',
     ])->call('create')->assertHasNoFormErrors();
     $infill = Infill::query()->where('unique_code', '000099999')->firstOrFail();
-    expect($infill->incompatibleComponents()->count())->toBe(5);
+    expect($infill->incompatibleComponents()->count())->toBe(5)
+        ->and($infill->price_per_square_meter)->toBe('52.50');
 });
 
 test('clearing exceptions allows all components', function () {
     $infill = Infill::factory()->create();
     $infill->incompatibleComponents()->attach(Component::factory()->create());
     Livewire::test(EditInfill::class, ['record' => $infill->id])
-        ->fillForm(['incompatibleComponents' => []])->call('save')->assertHasNoFormErrors();
-    expect($infill->incompatibleComponents()->count())->toBe(0);
+        ->fillForm(['incompatibleComponents' => [], 'price_per_square_meter' => '55.75'])->call('save')->assertHasNoFormErrors();
+    expect($infill->incompatibleComponents()->count())->toBe(0)
+        ->and($infill->refresh()->price_per_square_meter)->toBe('55.75');
 });
 
 test('duplicate supplier identifiers are rejected', function () {

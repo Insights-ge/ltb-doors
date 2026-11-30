@@ -22,6 +22,7 @@ return [
         'empty_description' => 'Door variants are seeded from the catalog import.',
     ],
     'form' => [
+        'base_price' => 'Base price (GEL)',
         'general_section' => 'General',
         'sizing_section' => 'Sizing',
         'components_section' => 'Components',
