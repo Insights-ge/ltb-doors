@@ -20,8 +20,9 @@ test('catalog price seeders fill matching codes and preserve configured prices',
     expect(DoorVariant::query()->whereNotNull('base_price')->count())->toBe(446)
         ->and(DoorVariant::query()->whereNull('base_price')->count())->toBe(4)
         ->and((float) $variant->refresh()->base_price)->toEqualWithDelta(431.09563636363634, 0.0000000001)
-        ->and(Infill::query()->whereNotNull('price_per_square_meter')->count())->toBe(8)
-        ->and(Infill::query()->whereNull('price_per_square_meter')->count())->toBe(12)
+        ->and(Infill::query()->whereNotNull('price_per_square_meter')->count())->toBe(20)
+        ->and(Infill::query()->whereNull('price_per_square_meter')->count())->toBe(0)
+        ->and(Infill::query()->where('code', 'პნლა275588')->sole()->price_per_square_meter)->toBe('290.60')
         ->and($infill->refresh()->price_per_square_meter)->toBe('52.50');
     $this->assertDatabaseMissing('infills', ['code' => 'მინ1607']);
 
