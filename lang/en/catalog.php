@@ -12,7 +12,7 @@ return [
         'side_profile' => 'Side profile',
         'top_rail' => 'Top rail',
         'bottom_rail' => 'Bottom rail',
-        'partition' => 'Partition',
+        'partition' => 'Divider',
         'soft_close_mechanism' => 'Soft-close mechanism',
     ],
     'door_model_statuses' => [

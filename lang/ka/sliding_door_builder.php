@@ -72,8 +72,8 @@ return [
     'review' => [
         'door_width' => 'კარის სიგანე (მმ)',
         'door_height' => 'კარის სიმაღლე (მმ)',
-        'infill_cut_width' => 'შემავსებლის ჭრის სიგანე (მმ)',
-        'infill_cut_height' => 'შემავსებლის ჭრის სიმაღლე (მმ)',
+        'infill_cut_width' => 'შემავსებლის საჭრელი სიგანე (მმ)',
+        'infill_cut_height' => 'შემავსებლის საჭრელი სიმაღლე (მმ)',
         'infill_cut_unavailable' => 'მიუწვდომელია',
         'not_included' => 'არ შედის',
         'shared_infills' => 'შემავსებლები',

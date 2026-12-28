@@ -7,7 +7,7 @@ return [
         'edit_door_model' => 'Edit Door Model',
     ],
     'table' => [
-        'partition_count' => 'Partitions',
+        'partition_count' => 'Number of dividers',
         'status' => 'Status',
         'name' => 'Name',
         'height_range' => 'Height range',
@@ -31,7 +31,7 @@ return [
         'panel_summary' => 'Minimum panel height in total is :height mm. Divider count is :dividers.',
         'panel_requires_flexible' => 'Add at least one flexible panel.',
         'panel_exceeds_maximum' => 'The total minimum panel height must be at most :maximum mm.',
-        'partition_count' => 'Partitions',
+        'partition_count' => 'Number of dividers',
         'status' => 'Status',
         'name' => 'Name',
         'sizing_section' => 'Sizing',

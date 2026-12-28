@@ -24,7 +24,7 @@ return [
     'size' => [
         'door_count' => 'Number of doors',
         'no_door_counts' => 'No door count from 2 to 5 fits these dimensions with the available models.',
-        'partition_summary' => 'Partitions: :count; infills per door: :infills.',
+        'partition_summary' => 'Dividers: :count; infills per door: :infills.',
 
         'unit' => 'mm',
         'width' => 'Width (mm)',
@@ -60,12 +60,12 @@ return [
         'variant_components_mismatch' => 'The components must match the selected variant. Choose an available variant.',
         'variant_height_mismatch' => 'Choose a variant available for this height.',
 
-        'model_unavailable' => 'This model has no variants with partition components. Choose another model.',
+        'model_unavailable' => 'This model has no variants with divider components. Choose another model.',
         'model_structure_changed' => 'The infill divisions must match the selected model.',
 
         'geometry_invalid' => 'These dimensions cannot produce a preview.',
         'finish_incompatible' => 'Door :door, infill :infill: finish is incompatible with the selected system/options.',
-        'partition_missing' => 'This variant has no partition component. Choose another variant.',
+        'partition_missing' => 'This variant has no divider component. Choose another variant.',
         'soft_close_provisional' => 'Soft-close hardware quantity and installation eligibility require confirmation.',
         'discouraged_height_reference' => 'The chosen height is not recommended.',
     ],
@@ -127,7 +127,7 @@ return [
         'remove_infill' => 'Remove infill',
         'drop_remove' => 'Drop here to remove',
 
-        'layout_label' => ':infills infills (:partitions partitions)',
+        'layout_label' => ':infills infills (:partitions dividers)',
 
         'title' => 'Door preview',
         'drawing_label' => 'Illustrative sliding door front view with opening dimensions',
