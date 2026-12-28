@@ -29,7 +29,8 @@ class InfillsTable
                     ->copyable(),
                 TextColumn::make('price_per_square_meter')
                     ->label(__('infills.price_per_square_meter'))
-                    ->numeric(decimalPlaces: 2)
+                    ->numeric(decimalPlaces: 2, locale: 'en_US')
+                    ->suffix(' ₾')
                     ->placeholder('—')
                     ->sortable(),
                 TextColumn::make('incompatible_components_count')

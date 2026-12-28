@@ -16,7 +16,7 @@ return [
         'side_profile' => 'Side profile',
         'top_rail' => 'Top rail',
         'bottom_rail' => 'Bottom rail',
-        'partition' => 'Partition',
+        'partition' => 'Divider',
         'soft_close_mechanism' => 'Soft-close mechanism',
         'empty_heading' => 'No door variants found',
         'empty_description' => 'Door variants are seeded from the catalog import.',
@@ -37,7 +37,7 @@ return [
         'side_profile' => 'Side profile',
         'top_rail' => 'Top rail',
         'bottom_rail' => 'Bottom rail',
-        'partition' => 'Partition',
+        'partition' => 'Divider',
         'soft_close_mechanism' => 'Soft-close mechanism',
     ],
     'import' => [
