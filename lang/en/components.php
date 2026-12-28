@@ -18,6 +18,14 @@ return [
         'delete_in_use_body' => 'This component is used by one or more door variants and cannot be deleted.',
     ],
     'form' => [
+        'placeholders' => [
+            'type' => 'Select a type',
+            'code' => 'Enter a code',
+            'description' => 'Enter a description',
+            'color' => 'Select a color',
+            'incompatible_infills' => 'Select incompatible infills',
+            'unique_code' => 'Enter a unique code',
+        ],
         'general_section' => 'Component details',
         'side_profile_section' => 'Side profile dimensions',
         'overlap_width' => 'Overlap width (mm)',
