@@ -52,13 +52,13 @@ test('an undivided door uses rounded leaf dimensions for its infill cut size', (
     model.minHeight = 200;
     Object.assign(model.variants[0], {
         heightRangeMin: 200, heightDeduction: 38, overlapWidth: 55,
-        infillHeightDeduction: 94, infillWidthDeduction: 94, hasPartition: false,
+        infillHeightDeduction: 94, infillWidthDeductionCoefficient: 41.5, hasPartition: false,
     });
     Object.assign(config, { openingHeight: 238, openingWidth: 986, infillWeights: [1], infillIdsByDoor: [[7], [7]] });
 
     const review = summarizeConfiguration(config, catalog, metadata);
     assert.equal(review.doorWidth, 520);
-    assert.deepEqual(review.infillCutSize, { width: 426, height: 106 });
+    assert.deepEqual(review.infillCutSize, { width: 435, height: 106 });
     assert.deepEqual(JSON.parse(exportConfiguration(config, catalog, metadata)).summary.infillCutSize, review.infillCutSize);
 
     model.variants[0].infillHeightDeduction = null;

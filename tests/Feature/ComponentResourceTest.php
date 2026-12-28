@@ -33,7 +33,7 @@ test('a component can be created', function () {
         ->assertFormFieldHidden('height_deduction')
         ->assertFormFieldHidden('overlap_width')
         ->assertFormFieldHidden('infill_height_deduction')
-        ->assertFormFieldHidden('infill_width_deduction')
+        ->assertFormFieldHidden('infill_width_deduction_coefficient')
         ->fillForm([
             'type' => ComponentType::SideProfile->value,
             'code' => 'გალუ1234',
@@ -43,12 +43,12 @@ test('a component can be created', function () {
             'height_deduction' => 38,
             'overlap_width' => 20,
             'infill_height_deduction' => 63,
-            'infill_width_deduction' => 25,
+            'infill_width_deduction_coefficient' => '11.50',
         ])
         ->assertFormFieldVisible('height_deduction')
         ->assertFormFieldVisible('overlap_width')
         ->assertFormFieldVisible('infill_height_deduction')
-        ->assertFormFieldVisible('infill_width_deduction')
+        ->assertFormFieldVisible('infill_width_deduction_coefficient')
         ->call('create')
         ->assertHasNoFormErrors();
 
@@ -57,7 +57,7 @@ test('a component can be created', function () {
         'height_deduction' => 38,
         'overlap_width' => 20,
         'infill_height_deduction' => 63,
-        'infill_width_deduction' => 25,
+        'infill_width_deduction_coefficient' => '11.50',
     ]);
 });
 
@@ -73,12 +73,12 @@ test('a component can reuse a unique code that exists under another type', funct
             'height_deduction' => 38,
             'overlap_width' => 20,
             'infill_height_deduction' => 63,
-            'infill_width_deduction' => 25,
+            'infill_width_deduction_coefficient' => '11.50',
         ])
         ->assertFormFieldHidden('height_deduction')
         ->assertFormFieldHidden('overlap_width')
         ->assertFormFieldHidden('infill_height_deduction')
-        ->assertFormFieldHidden('infill_width_deduction')
+        ->assertFormFieldHidden('infill_width_deduction_coefficient')
         ->call('create')
         ->assertHasNoFormErrors();
 
@@ -88,7 +88,7 @@ test('a component can reuse a unique code that exists under another type', funct
         'height_deduction' => null,
         'overlap_width' => null,
         'infill_height_deduction' => null,
-        'infill_width_deduction' => null,
+        'infill_width_deduction_coefficient' => null,
     ]);
 });
 
@@ -122,7 +122,7 @@ test('side profile dimensions are visible and cannot be changed on edit', functi
         'height_deduction' => 38,
         'overlap_width' => 20,
         'infill_height_deduction' => 63,
-        'infill_width_deduction' => 25,
+        'infill_width_deduction_coefficient' => '11.50',
     ];
     $component = Component::factory()->ofType(ComponentType::SideProfile)->create($dimensions);
     $rail = Component::factory()->ofType(ComponentType::TopRail)->create();
@@ -132,16 +132,16 @@ test('side profile dimensions are visible and cannot be changed on edit', functi
         ->assertFormFieldDisabled('height_deduction')
         ->assertFormFieldVisible('overlap_width')
         ->assertFormFieldVisible('infill_height_deduction')
-        ->assertFormFieldVisible('infill_width_deduction')
+        ->assertFormFieldVisible('infill_width_deduction_coefficient')
         ->assertFormFieldDisabled('overlap_width')
         ->assertFormFieldDisabled('infill_height_deduction')
-        ->assertFormFieldDisabled('infill_width_deduction')
+        ->assertFormFieldDisabled('infill_width_deduction_coefficient')
         ->assertFormSet($dimensions)
         ->fillForm([
             'height_deduction' => 30,
             'overlap_width' => 55,
             'infill_height_deduction' => 59,
-            'infill_width_deduction' => 82,
+            'infill_width_deduction_coefficient' => 41.5,
         ])
         ->call('save')
         ->assertHasNoFormErrors();
@@ -152,7 +152,7 @@ test('side profile dimensions are visible and cannot be changed on edit', functi
         ->assertFormFieldHidden('height_deduction')
         ->assertFormFieldHidden('overlap_width')
         ->assertFormFieldHidden('infill_height_deduction')
-        ->assertFormFieldHidden('infill_width_deduction');
+        ->assertFormFieldHidden('infill_width_deduction_coefficient');
 });
 
 test('an edited component cannot take a unique code that exists under the same type', function () {

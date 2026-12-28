@@ -67,7 +67,14 @@ class ComponentForm
                         self::sideProfileDimension('height_deduction'),
                         self::sideProfileDimension('overlap_width'),
                         self::sideProfileDimension('infill_height_deduction'),
-                        self::sideProfileDimension('infill_width_deduction'),
+                        TextInput::make('infill_width_deduction_coefficient')
+                            ->label(__('components.form.infill_width_deduction_coefficient'))
+                            ->numeric()
+                            ->step(0.01)
+                            ->rule('decimal:0,2')
+                            ->minValue(0)
+                            ->maxValue(99_999.99)
+                            ->disabledOn(Operation::Edit),
                     ]),
             ]);
     }

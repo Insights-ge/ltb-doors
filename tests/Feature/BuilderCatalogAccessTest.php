@@ -31,7 +31,7 @@ beforeEach(function () {
 test('authorized roles receive only the builder field allowlist', function (Role $role) {
     $this->user->syncRoles($role);
     $variant = DoorVariant::factory()->create(['product_code' => 'INTERNAL-PRODUCT', 'unique_code' => 'PRIVATE-VARIANT']);
-    $variant->sideProfile->update(['infill_height_deduction' => 94, 'infill_width_deduction' => 82]);
+    $variant->sideProfile->update(['infill_height_deduction' => 94, 'infill_width_deduction_coefficient' => 41.5]);
     Component::query()->update(['description' => 'PRIVATE-COMPONENT-DESCRIPTION']);
     Infill::factory()->create(['unique_code' => 'PRIVATE-INFILL']);
 
@@ -47,11 +47,11 @@ test('authorized roles receive only the builder field allowlist', function (Role
     ]);
     expect(array_keys($catalog['models'][0]['variants'][0]))->toEqualCanonicalizing([
         'id', 'name', 'color', 'frameDesignCode', 'heightRangeMin', 'heightRangeMax', 'heightDeduction', 'overlapWidth',
-        'infillHeightDeduction', 'infillWidthDeduction',
+        'infillHeightDeduction', 'infillWidthDeductionCoefficient',
         'hasPartition', 'hasSoftCloseMechanism', 'components',
     ]);
     expect($catalog['models'][0]['variants'][0]['infillHeightDeduction'])->toBe(94)
-        ->and($catalog['models'][0]['variants'][0]['infillWidthDeduction'])->toBe(82);
+        ->and($catalog['models'][0]['variants'][0]['infillWidthDeductionCoefficient'])->toBe(41.5);
     foreach ($catalog['models'][0]['variants'][0]['components'] as $compatibility) {
         expect(array_keys($compatibility))->toEqualCanonicalizing(['id', 'type', 'incompatibleInfillIds', 'code', 'description', 'color']);
     }

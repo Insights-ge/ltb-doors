@@ -20,7 +20,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
     'height_deduction',
     'overlap_width',
     'infill_height_deduction',
-    'infill_width_deduction',
     'infill_width_deduction_coefficient',
 ])]
 #[UseFactory(ComponentFactory::class)]
@@ -56,7 +55,6 @@ class Component extends Model
             'height_deduction' => 'integer',
             'overlap_width' => 'integer',
             'infill_height_deduction' => 'integer',
-            'infill_width_deduction' => 'integer',
             'infill_width_deduction_coefficient' => 'decimal:2',
         ];
     }

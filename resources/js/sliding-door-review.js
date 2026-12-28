@@ -31,11 +31,11 @@ export function summarizeConfiguration(config, catalog, metadata) {
 }
 
 function infillCutSize(doorWidth, doorHeight, variant) {
-    if (doorWidth === null || doorHeight === null || variant?.infillWidthDeduction == null || variant.infillHeightDeduction == null) {
+    if (doorWidth === null || doorHeight === null || variant?.infillWidthDeductionCoefficient == null || variant.infillHeightDeduction == null) {
         return null;
     }
 
-    const width = doorWidth - variant.infillWidthDeduction;
+    const width = Math.round((doorWidth - 2 * variant.infillWidthDeductionCoefficient - 2) * 100) / 100;
     const height = doorHeight - variant.infillHeightDeduction;
     return width > 0 && height > 0 ? { width, height } : null;
 }

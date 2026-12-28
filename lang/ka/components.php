@@ -24,7 +24,7 @@ return [
         'type' => 'ტიპი',
         'height_deduction' => 'სიმაღლის დაკლება (მმ)',
         'infill_height_deduction' => 'შემავსებლის სიმაღლის დაკლების კოეფიციენტი (მმ)',
-        'infill_width_deduction' => 'შემავსებლის სიგანის დაკლების კოეფიციენტი (მმ)',
+        'infill_width_deduction_coefficient' => 'შემავსებლის სიგანის დაკლების კოეფიციენტი (მმ)',
         'code' => 'კოდი',
         'description' => 'აღწერა',
         'color' => 'ფერი',

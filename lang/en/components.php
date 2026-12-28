@@ -24,7 +24,7 @@ return [
         'type' => 'Type',
         'height_deduction' => 'Height deduction (mm)',
         'infill_height_deduction' => 'Infill height deduction (mm)',
-        'infill_width_deduction' => 'Infill width deduction (mm)',
+        'infill_width_deduction_coefficient' => 'Infill width deduction coefficient (mm)',
         'code' => 'Code',
         'description' => 'Description',
         'color' => 'Color',
