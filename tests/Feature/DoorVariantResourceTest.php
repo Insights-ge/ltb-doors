@@ -44,6 +44,7 @@ test('a door variant can be created without a partition', function () {
             'frame_design_code' => 'გალუ9999',
             'unique_code' => '000088888',
             'product_full_name' => 'ტესტის სახელი',
+            'base_price' => '431.09563636363634',
             'height_range_min' => 1600,
             'height_range_max' => 2000,
             'side_profile_component_id' => $sideProfile->id,
@@ -58,6 +59,8 @@ test('a door variant can be created without a partition', function () {
         'unique_code' => '000088888',
         'partition_component_id' => null,
     ]);
+    expect((float) DoorVariant::query()->where('unique_code', '000088888')->sole()->base_price)
+        ->toEqualWithDelta(431.09563636363634, 0.0000000001);
 });
 
 test('creating a door variant requires the non-partition components', function () {
@@ -76,11 +79,12 @@ test('a door variant can be edited', function () {
     $variant = DoorVariant::factory()->create();
 
     Livewire::test(EditDoorVariant::class, ['record' => $variant->getKey()])
-        ->fillForm(['product_code' => 'პნლა000001'])
+        ->fillForm(['product_code' => 'პნლა000001', 'base_price' => '400.25'])
         ->call('save')
         ->assertHasNoFormErrors();
 
-    expect($variant->refresh()->product_code)->toBe('პნლა000001');
+    expect($variant->refresh()->product_code)->toBe('პნლა000001')
+        ->and($variant->base_price)->toBe('400.25000000000000');
 });
 
 test('a door variant cannot be created with the product code of another door variant', function () {
