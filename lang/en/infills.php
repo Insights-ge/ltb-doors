@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'layout' => [
+        'create_infill' => 'Create Infill',
+        'edit_infill' => 'Edit Infill',
+    ],
     'singular' => 'Infill',
     'plural' => 'Infills',
     'code' => 'Code',
