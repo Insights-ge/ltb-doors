@@ -14,6 +14,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Operation;
+use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Unique;
 
 class ComponentForm
@@ -69,6 +70,9 @@ class ComponentForm
                         self::sideProfileDimension('infill_height_deduction'),
                         TextInput::make('infill_width_deduction_coefficient')
                             ->label(__('components.form.infill_width_deduction_coefficient'))
+                            ->suffixIcon(fn (): HtmlString => new HtmlString(
+                                view('filament.components.infill-width-formula-tooltip')->render(),
+                            ))
                             ->numeric()
                             ->step(0.01)
                             ->rule('decimal:0,2')
