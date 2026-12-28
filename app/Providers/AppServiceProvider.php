@@ -12,6 +12,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Auth\Http\Responses\Contracts\LoginResponse as LoginResponseContract;
+use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -60,6 +61,7 @@ class AppServiceProvider extends ServiceProvider
         ViewAction::configureUsing(fn (ViewAction $action) => $action->iconButton());
         EditAction::configureUsing(fn (EditAction $action) => $action->iconButton());
         DeleteAction::configureUsing(fn (DeleteAction $action) => $action->iconButton());
+        TextInput::configureUsing(fn (TextInput $input) => $input->type(fn (): ?string => $input->isNumeric() ? 'text' : null));
         TextColumn::configureUsing(fn (TextColumn $column) => $column->toggleable()->alignCenter());
         ImageColumn::configureUsing(fn (ImageColumn $column) => $column->toggleable());
         IconColumn::configureUsing(fn (IconColumn $column) => $column->toggleable());

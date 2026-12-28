@@ -74,7 +74,6 @@ class ComponentForm
                                 view('filament.components.infill-width-formula-tooltip')->render(),
                             ))
                             ->numeric()
-                            ->step(0.01)
                             ->rule('decimal:0,2')
                             ->minValue(0)
                             ->maxValue(99_999.99)
