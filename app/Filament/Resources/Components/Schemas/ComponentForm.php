@@ -70,6 +70,7 @@ class ComponentForm
                         self::sideProfileDimension('infill_height_deduction'),
                         TextInput::make('infill_width_deduction_coefficient')
                             ->label(__('components.form.infill_width_deduction_coefficient'))
+                            ->placeholder('0.00')
                             ->suffixIcon(fn (): HtmlString => new HtmlString(
                                 view('filament.components.infill-width-formula-tooltip')->render(),
                             ))
@@ -86,6 +87,7 @@ class ComponentForm
     {
         return TextInput::make($field)
             ->label(__("components.form.{$field}"))
+            ->placeholder('0')
             ->integer()
             ->minValue(0)
             ->maxValue(65_535)
