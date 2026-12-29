@@ -27,7 +27,7 @@ readonly class BuilderDoorVariantData
         public ?int $heightDeduction = null,
         public ?int $overlapWidth = null,
         public ?int $infillHeightDeduction = null,
-        public ?int $infillWidthDeduction = null,
+        public ?float $infillWidthDeductionCoefficient = null,
     ) {
         $this->hasPartition = $this->hasComponent(ComponentType::Partition);
         $this->hasSoftCloseMechanism = $this->hasComponent(ComponentType::SoftCloseMechanism);

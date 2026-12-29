@@ -55,7 +55,7 @@ class BuilderCatalogReadService
         ];
 
         foreach (['sideProfile', 'topRail', 'bottomRail', 'partition', 'softCloseMechanism'] as $relation) {
-            $columns = $relation === 'sideProfile' ? 'id,type,code,description,color,height_deduction,overlap_width,infill_height_deduction,infill_width_deduction' : 'id,type,code,description,color';
+            $columns = $relation === 'sideProfile' ? 'id,type,code,description,color,height_deduction,overlap_width,infill_height_deduction,infill_width_deduction_coefficient' : 'id,type,code,description,color';
             $relationships[] = "variants.{$relation}:{$columns}";
             $relationships[] = "variants.{$relation}.incompatibleInfills:infills.id";
         }
@@ -114,7 +114,9 @@ class BuilderCatalogReadService
             heightDeduction: $variant->sideProfile?->height_deduction,
             overlapWidth: $variant->sideProfile?->overlap_width,
             infillHeightDeduction: $variant->sideProfile?->infill_height_deduction,
-            infillWidthDeduction: $variant->sideProfile?->infill_width_deduction,
+            infillWidthDeductionCoefficient: $variant->sideProfile?->infill_width_deduction_coefficient === null
+                ? null
+                : (float) $variant->sideProfile->infill_width_deduction_coefficient,
         );
     }
 

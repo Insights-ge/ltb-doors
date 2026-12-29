@@ -102,7 +102,7 @@
         "variant": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "name", "color", "frameDesignCode", "heightRangeMin", "heightRangeMax", "heightDeduction", "overlapWidth", "infillHeightDeduction", "infillWidthDeduction", "hasPartition", "hasSoftCloseMechanism", "components"],
+            "required": ["id", "name", "color", "frameDesignCode", "heightRangeMin", "heightRangeMax", "heightDeduction", "overlapWidth", "infillHeightDeduction", "infillWidthDeductionCoefficient", "hasPartition", "hasSoftCloseMechanism", "components"],
             "properties": {
                 "id": { "$ref": "#/$defs/id" },
                 "name": { "type": "string" },
@@ -113,7 +113,7 @@
                 "heightDeduction": { "type": ["integer", "null"], "minimum": 0, "maximum": 65535 },
                 "overlapWidth": { "type": ["integer", "null"], "minimum": 0, "maximum": 65535 },
                 "infillHeightDeduction": { "type": ["integer", "null"], "minimum": 0, "maximum": 65535 },
-                "infillWidthDeduction": { "type": ["integer", "null"], "minimum": 0, "maximum": 65535 },
+                "infillWidthDeductionCoefficient": { "type": ["number", "null"], "minimum": 0, "maximum": 99999.99 },
                 "hasPartition": { "type": "boolean" },
                 "hasSoftCloseMechanism": { "type": "boolean" },
                 "components": { "type": "array", "items": { "$ref": "#/$defs/component" } }

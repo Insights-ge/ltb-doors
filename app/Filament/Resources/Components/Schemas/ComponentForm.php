@@ -14,6 +14,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Operation;
+use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Unique;
 
 class ComponentForm
@@ -28,6 +29,7 @@ class ComponentForm
                     ->schema([
                         Select::make('type')
                             ->label(__('components.form.type'))
+                            ->placeholder(__('components.form.placeholders.type'))
                             ->options(ComponentType::class)
                             ->searchable()
                             ->live()
@@ -35,26 +37,31 @@ class ComponentForm
                             ->required(),
                         TextInput::make('code')
                             ->label(__('components.form.code'))
+                            ->placeholder(__('components.form.placeholders.code'))
                             ->maxLength(255)
                             ->required(),
                         Textarea::make('description')
                             ->label(__('components.form.description'))
+                            ->placeholder(__('components.form.placeholders.description'))
                             ->maxLength(255)
                             ->rows(2)
                             ->columnSpanFull()
                             ->required(),
                         Select::make('color')
                             ->label(__('components.form.color'))
+                            ->placeholder(__('components.form.placeholders.color'))
                             ->options(DoorColor::class)
                             ->searchable(),
                         Select::make('incompatibleInfills')
                             ->label(__('infills.incompatible_infills'))
+                            ->placeholder(__('components.form.placeholders.incompatible_infills'))
                             ->relationship('incompatibleInfills', 'description')
                             ->getOptionLabelFromRecordUsing(fn (Infill $record): string => "{$record->code} | {$record->description} | {$record->unique_code}")
                             ->multiple()->searchable(['code', 'description', 'unique_code'])->preload()
                             ->columnSpanFull(),
                         TextInput::make('unique_code')
                             ->label(__('components.form.unique_code'))
+                            ->placeholder(__('components.form.placeholders.unique_code'))
                             ->maxLength(255)
                             ->unique(ignoreRecord: true, modifyRuleUsing: fn (Unique $rule, Get $get): Unique => self::scopeToType($rule, $get->enum('type', ComponentType::class)))
                             ->required(),
@@ -67,7 +74,17 @@ class ComponentForm
                         self::sideProfileDimension('height_deduction'),
                         self::sideProfileDimension('overlap_width'),
                         self::sideProfileDimension('infill_height_deduction'),
-                        self::sideProfileDimension('infill_width_deduction'),
+                        TextInput::make('infill_width_deduction_coefficient')
+                            ->label(__('components.form.infill_width_deduction_coefficient'))
+                            ->placeholder('0.00')
+                            ->suffixIcon(fn (): HtmlString => new HtmlString(
+                                view('filament.components.infill-width-formula-tooltip')->render(),
+                            ))
+                            ->numeric()
+                            ->rule('decimal:0,2')
+                            ->minValue(0)
+                            ->maxValue(99_999.99)
+                            ->disabledOn(Operation::Edit),
                     ]),
             ]);
     }
@@ -76,6 +93,7 @@ class ComponentForm
     {
         return TextInput::make($field)
             ->label(__("components.form.{$field}"))
+            ->placeholder('0')
             ->integer()
             ->minValue(0)
             ->maxValue(65_535)
